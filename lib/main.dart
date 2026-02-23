@@ -28,11 +28,47 @@ class _CounterWidgetState extends State<CounterWidget> {
 
   void _incrementCounter(int amount) {
       // If amount to add will exceed limit, set counter to limit and give alert message in the snackbar
+      if (_counter + amount > 100) {
+        _counter = 100;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Rocket fully fueled!"),
+            duration: Duration(seconds: 2)
+            ),
+        );
+      }
+      else {
       setState(() {
         // Insert at the beginning of the history list to ensure new past values appear at the top of the list
         _counter += amount;
       });
-      
+      }
+  }
+
+  void _decrementCounter() {
+    if (_counter > 0) {
+      setState(() {
+        _counter--;
+      });
+    }
+  }
+
+  void _resetCounter() {
+    if (_counter > 0) {
+      setState(() => _counter = 0);
+    }
+  }
+
+  Color _getCounterColor () {
+    if (_counter == 0) {
+      return Colors.red;
+    }
+    if (_counter > 50) {
+      return Colors.green;
+    }
+    else {
+      return Colors.yellow;
+    }
   }
 
   @override
@@ -46,9 +82,9 @@ class _CounterWidgetState extends State<CounterWidget> {
         children: [
           Center(
             child: Container(
-              color: Colors.blue,
+              color: _counter == 100 ? null : _getCounterColor(),
               child: Text(
-                '$_counter',
+                _counter == 100 ? '🚀LIFTOFF🚀' : '$_counter',
                 style: const TextStyle(fontSize: 50.0),
               ),
             ),
@@ -70,12 +106,28 @@ class _CounterWidgetState extends State<CounterWidget> {
             children: [
               ElevatedButton(
                 style: const ButtonStyle(
-                  backgroundColor: WidgetStatePropertyAll<Color>(Colors.red),
+                  //backgroundColor: WidgetStatePropertyAll<Color>(Colors.red),
                 ),
                 onPressed: () => _incrementCounter(1),
                 child: const Text('Ignite'),
               ),
+
+              SizedBox(width: 12),
+
+              ElevatedButton(
+                // If the counter is above 0 decrement it, else do nothing
+                onPressed: _counter > 0 ? _decrementCounter : null,
+                child: const Text('Decrement'),
+              ),
             ],
+          ),
+          ElevatedButton(
+            style: const ButtonStyle(
+              backgroundColor: WidgetStatePropertyAll<Color>(Colors.red),
+            ),
+            // If the counter is above 0 reset to 0, else do nothing
+            onPressed: _counter > 0 ? _resetCounter : null,
+            child: const Text('RESET'),
           ),
         ]
       )
