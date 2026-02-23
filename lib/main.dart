@@ -32,14 +32,13 @@ class _CounterWidgetState extends State<CounterWidget> {
         _counter = 100;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text("Rocket fully fueled!"),
+            content: Text("Rocket already launched!"),
             duration: Duration(seconds: 2)
             ),
         );
       }
       else {
       setState(() {
-        // Insert at the beginning of the history list to ensure new past values appear at the top of the list
         _counter += amount;
       });
       }
@@ -59,6 +58,7 @@ class _CounterWidgetState extends State<CounterWidget> {
     }
   }
 
+  // Returns color depending on counter's value
   Color _getCounterColor () {
     if (_counter == 0) {
       return Colors.red;
@@ -82,10 +82,11 @@ class _CounterWidgetState extends State<CounterWidget> {
         children: [
           Center(
             child: Container(
-              color: _counter == 100 ? null : _getCounterColor(),
               child: Text(
+                // If the counter is at 100, display liftoff message. Else, display the number of the counter
                 _counter == 100 ? '🚀LIFTOFF🚀' : '$_counter',
-                style: const TextStyle(fontSize: 50.0),
+                // If the counter is at 100, do not color liftoff message. Else, get color for the numbers
+                style: TextStyle(fontSize: 50.0, color: _counter == 100 ? null : _getCounterColor()),
               ),
             ),
           ),
@@ -106,7 +107,6 @@ class _CounterWidgetState extends State<CounterWidget> {
             children: [
               ElevatedButton(
                 style: const ButtonStyle(
-                  //backgroundColor: WidgetStatePropertyAll<Color>(Colors.red),
                 ),
                 onPressed: () => _incrementCounter(1),
                 child: const Text('Ignite'),

@@ -1,0 +1,8 @@
+1. It first displayed a red 0. As I pressed the Ignite button, it displayed yellow numbers 1-7. Dragging the slider, the counter smoothly showed every number up to 50 in yellow. At 51 and above, the number switched to green. After decrementing twice, the number was still green at 51 but switched back to yellow at 50. 
+
+2. The slider cannot be dragged to the left of 0, and when at 0, the decrement button becomes greyed out and not clickable. This comes from the check in the onPressed function of the ElevatedButton. (_counter > 0 ? _decrementCounter : null). This means if the counter is above 0, clicking it will call the decrement function. If the counter is at 0, clicking the button is null, or doesn't do anything. When at 100 and the rocket is launched, clicking the Ignite button will change nothing and display a message saying the rocket has already launched. This is done by the logic in the increment function that checks if adding any more fuel will increase the counter above 100. If it will, it keeps the counter at 100 and displays the message.
+
+3. Right after pressing Ignite with the timer at 99, the display changes from numbers to the liftoff message. This is checked in the Text itself in the body (_counter == 100 ? '🚀LIFTOFF🚀' : '$_counter') If the counter is at 100, display the liftoff message. Else, display the numerical value of the counter.
+
+
+https://github.com/jjacob-t/MAD_inclass5
